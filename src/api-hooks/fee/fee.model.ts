@@ -27,10 +27,10 @@ export function parseFee(value: unknown): number {
   return value.fee;
 }
 
-export function isService(value: string): value is Service {
+export function isService(value: unknown): value is Service {
   return value === 'bank' || value === 'ewallet';
 }
 
-export function isSpeed(value: string): value is Speed {
+export function isSpeed(value: unknown): value is Speed {
   return value === 'instant' || value === 'regular';
 }
