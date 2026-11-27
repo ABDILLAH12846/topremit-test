@@ -18,6 +18,8 @@ export function parseCountries(
 ): Country[] {
   if (!isRecord(value) || !Array.isArray(value.data)) return [];
 
+  const seen = new Set<string>();
+
   return value.data
     .filter(isRecord)
     .flatMap((item): Country[] => {
@@ -33,9 +35,13 @@ export function parseCountries(
         return [];
       }
 
+      const code = iso2.toUpperCase();
+      if (seen.has(code)) return [];
+      seen.add(code);
+
       return [
         {
-          code: iso2.toUpperCase(),
+          code,
           name,
           currency,
           flagUrl: `${FLAG_BASE_URL}/${iso2.toLowerCase()}.png`,
