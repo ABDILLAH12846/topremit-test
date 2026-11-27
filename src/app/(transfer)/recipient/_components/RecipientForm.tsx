@@ -11,7 +11,7 @@ import { Controller } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { ROUTES } from '@/common/routes';
 import { useStepGuard } from '@/hooks/useStepGuard';
-import { BankCombobox } from './BankCombobox';
+import { BankSelect } from '@/components/common/BankSelect';
 import { NoteField } from './NoteField';
 import { useRecipientForm } from '../_hooks/useRecipientForm';
 
@@ -39,7 +39,7 @@ export function RecipientScreen() {
             control={form.control}
             name="bankId"
             render={({ field, fieldState }) => (
-              <BankCombobox
+              <BankSelect
                 banks={banksQuery.data ?? []}
                 value={field.value ?? ''}
                 onChange={field.onChange}

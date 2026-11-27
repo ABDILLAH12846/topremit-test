@@ -13,7 +13,7 @@ import {
 import { Badge, createListCollection, Text } from '@chakra-ui/react';
 import { useMemo, useState } from 'react';
 
-interface BankComboboxProps {
+interface BankSelectProps {
   banks: Bank[];
   value: string;
   onChange: (value: string) => void;
@@ -21,7 +21,7 @@ interface BankComboboxProps {
   disabled?: boolean;
 }
 
-export function BankCombobox({ banks, value, onChange, error, disabled }: BankComboboxProps) {
+export function BankSelect({ banks, value, onChange, error, disabled }: BankSelectProps) {
   const [search, setSearch] = useState('');
 
   const collection = useMemo(() => {
