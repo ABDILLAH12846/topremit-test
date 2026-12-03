@@ -7,3 +7,5 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .playwright-mcp
+AGENTS.md
+project.ai.md
